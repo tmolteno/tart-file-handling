@@ -19,7 +19,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             &[
                 "../proto/tart_raw_data.proto",
                 "../proto/tart_dsp_data.proto",
-                "../proto/visibility.proto",
+                "../proto/tart_visibility_data.proto",
             ],
             &["../proto/"],
         )?;

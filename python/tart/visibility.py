@@ -20,6 +20,8 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Iterator, List, Optional
 
+from tart.tart_visibility_data_pb2 import VisibilityBlock as _ProtoBlock
+from tart.tart_visibility_data_pb2 import VisibilityElement as _ProtoElement
 from tart.types import (
     TartMetadata,
     _append_chunk,
@@ -27,8 +29,6 @@ from tart.types import (
     _open_or_create_store,
     _read_chunk,
 )
-from tart.visibility_pb2 import VisibilityBlock as _ProtoBlock
-from tart.visibility_pb2 import VisibilityElement as _ProtoElement
 
 ARRAY_NAME = "visibility"
 DATA_TYPE = "visibility"
