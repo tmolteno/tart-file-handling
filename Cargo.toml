@@ -1,13 +1,24 @@
-# Copyright (c) 2026 Tim Molteno <tim@elec.ac.nz>
+# Copyright (C) 2026 Tim Molteno <tim@elec.ac.nz>
 #
-# Licensed under the MIT license.
+# This program is free software: you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation, either version 3 of the License, or
+# (at your option) any later version.
+#
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 [package]
 name = "tart-file-handling"
 version = "0.1.0"
 edition = "2021"
 description = "Rust library for reading and writing TART radio telescope data files in Zarr format with Protocol Buffer encoding"
-license = "MIT"
+license = "GPL-3.0-or-later"
 repository = "https://github.com/tart/tart-file-handling"
 keywords = ["tart", "radio-telescope", "zarr", "protobuf", "visibility"]
 

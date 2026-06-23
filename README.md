@@ -1,7 +1,7 @@
 # TART File Handling
 
-Copyright (c) 2026 Tim Molteno <tim@elec.ac.nz>  
-Licensed under the MIT license.
+Copyright (C) 2026 Tim Molteno <tim@elec.ac.nz>  
+Licensed under the GNU General Public License v3.0 or later.
 
 A Rust library for reading and writing [TART radio telescope]
 data files. Data is stored on disk in **Zarr v2** directory format,
@@ -248,4 +248,4 @@ tart-file-handling/
 
 ## License
 
-MIT
+GNU General Public License v3.0 or later.  See [LICENSE](LICENSE) for the full text.
