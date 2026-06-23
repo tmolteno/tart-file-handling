@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tart-file-handling"
+version = "0.1.0"
+description = "Python client for reading and writing TART radio telescope data files (Zarr + Protocol Buffers)"
+readme = "README.md"
+license = {text = "GPL-3.0-or-later"}
+requires-python = ">=3.9"
+authors = [
+    {name = "Tim Molteno", email = "tim@elec.ac.nz"},
+]
+dependencies = [
+    "protobuf>=4.0",
+    "zarr>=2.0",
+    "numcodecs>=0.12",
+    "numpy>=1.20",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7",
+    "grpcio-tools>=1.50",
+]
+
+[tool.setuptools.packages.find]
+include = ["tart*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
