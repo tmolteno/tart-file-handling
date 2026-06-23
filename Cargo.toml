@@ -1,0 +1,33 @@
+# Copyright (c) 2026 Tim Molteno <tim@elec.ac.nz>
+#
+# Licensed under the MIT license.
+
+[package]
+name = "tart-file-handling"
+version = "0.1.0"
+edition = "2021"
+description = "Rust library for reading and writing TART radio telescope data files in Zarr format with Protocol Buffer encoding"
+license = "MIT"
+repository = "https://github.com/tart/tart-file-handling"
+keywords = ["tart", "radio-telescope", "zarr", "protobuf", "visibility"]
+
+[dependencies]
+prost = "0.13"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+chrono = { version = "0.4", features = ["serde"] }
+ndarray = "0.16"
+num-complex = "0.4"
+log = "0.4"
+walkdir = "2"
+flate2 = "1"
+crc32fast = "1"
+hdf5-reader = "0.6"
+rayon = "1"
+
+[build-dependencies]
+prost-build = "0.13"
+
+[dev-dependencies]
+tempfile = "3"

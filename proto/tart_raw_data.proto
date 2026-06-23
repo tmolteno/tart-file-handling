@@ -1,0 +1,50 @@
+// Copyright (c) 2026 Tim Molteno <tim@elec.ac.nz>
+//
+// Licensed under the MIT license.
+
+syntax = "proto3";
+
+package tart_raw_data;
+
+// ──────────────────────────────────────────────
+// TART Raw Data Block
+//
+// Represents one integration of raw voltage samples
+// from the TART radio telescope ADC.
+// ──────────────────────────────────────────────
+
+message TartRawDataBlock {
+  // Unix timestamp (seconds since epoch, with fractional precision).
+  double timestamp = 1;
+
+  // Number of antennas in the array.
+  uint32 num_antennas = 2;
+
+  // Number of time samples per antenna in this integration.
+  uint32 num_samples = 3;
+
+  // ── Sample data ─────────────────────────────
+  // Packed interleaved real/imaginary values stored as little-endian int32.
+  //
+  // Layout for each antenna:
+  //   [sample0_re, sample0_im, sample1_re, sample1_im, ...]
+  // Antenna data is concatenated in antenna-index order.
+  //
+  // Total length: num_antennas × num_samples × 2 values
+  //
+  // When frequency is available, the tuning frequency in Hz
+  // should be recorded in the Zarr group or array attributes.
+  bytes samples = 4;
+}
+
+// ── Zarr group / array attribute keys ──────────
+//
+// Users should store metadata as Zarr attributes (JSON):
+//
+//   {
+//     "frequency_hz": 1.420405751e9,
+//     "bandwidth_hz": 2.0e7,
+//     "telescope": "TART-3",
+//     "integration_time_s": 1.0,
+//     "num_antennas": 24
+//   }

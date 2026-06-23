@@ -1,0 +1,65 @@
+// Copyright (c) 2026 Tim Molteno <tim@elec.ac.nz>
+//
+// Licensed under the MIT license.
+
+syntax = "proto3";
+
+package visibility;
+
+// ──────────────────────────────────────────────
+// TART Visibility Data Block
+//
+// Represents one integration of correlated visibility
+// data produced by the TART software correlator.
+// ──────────────────────────────────────────────
+
+message VisibilityBlock {
+  // Unix timestamp (seconds since epoch, with fractional precision).
+  double timestamp = 1;
+
+  // Number of antennas in the array.
+  uint32 num_antennas = 2;
+
+  // Number of frequency channels.
+  uint32 num_channels = 3;
+
+  // The visibility elements (baseline × channel × polarisation).
+  repeated VisibilityElement visibilities = 4;
+}
+
+// A single visibility measurement for one baseline, channel,
+// and optionally one polarisation product.
+message VisibilityElement {
+  // Index of the first antenna (0-based).
+  uint32 antenna1 = 1;
+
+  // Index of the second antenna (0-based).
+  uint32 antenna2 = 2;
+
+  // Frequency channel index (0-based).
+  uint32 channel = 3;
+
+  // Real part of the complex visibility (Jy).
+  double real = 4;
+
+  // Imaginary part of the complex visibility (Jy).
+  double imag = 5;
+
+  // Optional: polarisation product indicator.
+  // 0 = XX, 1 = XY, 2 = YX, 3 = YY.
+  uint32 polarisation = 6;
+
+  // Optional: weight of this measurement (inverse variance).
+  double weight = 7;
+}
+
+// ── Zarr attribute keys ────────────────────────
+//
+//   {
+//     "frequency_hz": 1.420405751e9,
+//     "bandwidth_hz": 2.0e7,
+//     "telescope": "TART-3",
+//     "integration_time_s": 8.0,
+//     "num_antennas": 24,
+//     "num_channels": 1024
+//   }

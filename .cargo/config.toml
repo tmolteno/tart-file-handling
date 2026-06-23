@@ -1,0 +1,2 @@
+[env]
+PROTOC = "/home/tim/.local/bin/protoc"

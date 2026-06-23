@@ -1,0 +1,54 @@
+// Copyright (c) 2026 Tim Molteno <tim@elec.ac.nz>
+//
+// Licensed under the MIT license.
+
+syntax = "proto3";
+
+package tart_dsp_data;
+
+// ──────────────────────────────────────────────
+// TART DSP Data Block
+//
+// Represents one integration of channelized (post-FFT)
+// data from the TART radio telescope DSP pipeline.
+// ──────────────────────────────────────────────
+
+message TartDspDataBlock {
+  // Unix timestamp (seconds since epoch, with fractional precision).
+  double timestamp = 1;
+
+  // Number of antennas in the array.
+  uint32 num_antennas = 2;
+
+  // Number of frequency channels per antenna.
+  uint32 num_channels = 3;
+
+  // Number of time accumulations integrated into this block.
+  uint32 num_accumulations = 4;
+
+  // ── Channelised data ─────────────────────────
+  // Packed interleaved real/imaginary values stored as little-endian float.
+  //
+  // Layout (antenna-major, channel-major):
+  //   [ant0_ch0_re, ant0_ch0_im,
+  //    ant0_ch1_re, ant0_ch1_im,
+  //    ...,
+  //    ant1_ch0_re, ant1_ch0_im,
+  //    ...]
+  //
+  // Total length: num_antennas × num_channels × 2 values
+  // Stored as little-endian float (4 bytes per value).
+  bytes data = 5;
+}
+
+// ── Zarr attribute keys ────────────────────────
+//
+//   {
+//     "frequency_hz": 1.420405751e9,
+//     "bandwidth_hz": 2.0e7,
+//     "telescope": "TART-3",
+//     "integration_time_s": 1.0,
+//     "channel_width_hz": 19531.25,
+//     "num_antennas": 24,
+//     "num_channels": 1024
+//   }
